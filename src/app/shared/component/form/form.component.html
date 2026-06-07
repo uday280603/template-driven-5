@@ -1,0 +1,157 @@
+<div class="card">
+  <div class="card-body">
+    <form #reviewForm="ngForm" (ngSubmit)="onAddReview()"> 
+      <p class="alert alert-info text-center">E-Commerce Product Review Form</p>
+
+      <div class="form-group">
+        <label for="customerName">Customer Name*</label>
+        <input
+          ngModel
+          name="customerName"
+          #customerName="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          type="text"
+          minlength="8"
+          maxlength="16"
+          class="form-control"
+        />
+
+        <strong
+          *ngIf="customerName.touched && customerName.hasError('required')"
+          class="text-danger"
+        >
+          Customer name is required..!!</strong
+        >
+        <strong
+          *ngIf="customerName.dirty && customerName.hasError('pattern')"
+          class="text-danger"
+        >
+          Enter valid name , don't use special character and digits..!</strong
+        >
+        <strong
+          *ngIf="customerName.dirty && customerName.hasError('minlength')"
+          class="text-danger"
+        >
+          Name should be minimum
+          {{ customerName.errors?.["minlength"].requiredLength }} and actual
+          lenth is
+          {{ customerName.errors?.["minlength"].actualLength }}
+        </strong>
+      </div>
+      <div class="form-group">
+        <label for="productName">Product Name*</label>
+        <input
+          ngModel
+          name="productName"
+          #productName="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          type="text"
+          minlength="8"
+          maxlength="16"
+          class="form-control"
+        />
+
+        <strong
+          *ngIf="productName.touched && productName.hasError('required')"
+          class="text-danger"
+        >
+          Product name is required..!!</strong
+        >
+        <strong
+          *ngIf="productName.dirty && productName.hasError('pattern')"
+          class="text-danger"
+        >
+          Enter valid name , don't use special character and digits..!</strong
+        >
+        <strong
+          *ngIf="productName.dirty && productName.hasError('minlength')"
+          class="text-danger"
+        >
+          Name should be minimum
+          {{ productName.errors?.["minlength"].requiredLength }} and actual
+          lenth is
+          {{ productName.errors?.["minlength"].actualLength }}
+        </strong>
+      </div>
+      <div class="form-group">
+        <label for="rating">Rating*</label>
+        <select
+        ngModel
+        #rating="ngModel"
+         name="rating" id="rating" class="form-control" required >
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+        <strong 
+        *ngIf="rating.touched && rating.hasError('required')"
+        class="text-danger">
+        Rating is required field..!</strong>
+      </div>
+      <div class="form-group">
+        <label for="reviewTitle">Review Title*</label>
+        <input
+          ngModel
+          name="reviewTitle"
+          #reviewTitle="ngModel"
+          required
+          pattern="[a-zA-Z ]*"
+          type="text"
+          minlength="8"
+          maxlength="16"
+          class="form-control"
+        />
+
+        <strong
+          *ngIf="reviewTitle.touched && reviewTitle.hasError('required')"
+          class="text-danger"
+        >
+          Review Title  is required..!!</strong
+        >
+        <strong
+          *ngIf="reviewTitle.dirty && reviewTitle.hasError('pattern')"
+          class="text-danger"
+        >
+          Enter valid Review title , don't use special character and digits..!</strong
+        >
+        <strong
+          *ngIf="reviewTitle.dirty && reviewTitle.hasError('minlength')"
+          class="text-danger"
+        >
+          Name should be minimum
+          {{ reviewTitle.errors?.["minlength"].requiredLength }} and actual
+          lenth is
+          {{ reviewTitle.errors?.["minlength"].actualLength }}
+        </strong>
+        <div class="form-group">
+            <label for="reviewDesc">Review Description</label>
+            <textarea
+            ngModel
+            name="reviewDesc"
+            #reviewDesc="ngModel"
+             type="text" 
+             class="form-control"
+             required
+             minlength="30"
+             ></textarea>
+             <strong 
+             *ngIf="reviewDesc.touched && reviewDesc.hasError('required')"
+             class="text-danger">
+            Review Description is madatory field..!! 
+            </strong>
+            <strong class="text-danger"
+            *ngIf="reviewDesc.dirty && reviewDesc.hasError('minlength')"
+            >
+            minimum lenght of description {{reviewDesc.errors?.['minlength'].requiredLength}}
+            and actual lenght is {{reviewDesc.errors?.['minlength'].actualLength}} .
+            </strong>
+        </div>
+      </div>
+      <button mat-raised-button color="primary" class="w-100" [disabled]="reviewForm.invalid">Submit Review</button>
+    </form>
+  </div>
+</div>
